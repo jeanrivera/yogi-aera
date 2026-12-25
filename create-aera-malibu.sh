@@ -12,7 +12,7 @@ set -euo pipefail
 
 MAGISK_VER=v31.0
 MAGISK_URL="https://github.com/topjohnwu/Magisk/releases/download/${MAGISK_VER}/Magisk-${MAGISK_VER}.apk"
-RAW_URL="https://github.com/asdfmonster261/yogi-aera/releases/latest/download/AERA-R1.0-malibu-unassembled.img"
+RAW_URL="https://github.com/jeanrivera/yogi-aera/releases/download/R1.0-malibu-alpha/AERA-R1.0-malibu-unassembled.img"
 OTA_PAGE='https://developers.google.com/android/ota'
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'
 COOKIE='devsite_wall_acks=nexus-ota-tos'
