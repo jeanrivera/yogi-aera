@@ -195,7 +195,7 @@ case "$device_code" in
         # aoc_tbn_service_dev and heatmap/touch_offload load before
         # goog_touch_interface/sec_touch. lwis is not a touch dep (it needs
         # system_dlkm pwrseq-core, absent in recovery) and is omitted.
-        modules_touch="cl_dsp-core cs40l26-core cs40l26-i2c aoc_tbn_service_dev heatmap touch_offload touch_bus_negotiator goog_touch_interface sec_touch"
+        modules_touch="cl_dsp-core cs40l26-core cs40l26-i2c aoc_tbn_service_dev heatmap touch_offload touch_bus_negotiator goog_touch_interface fst2 sec_touch"
         ;;
     cubs|grizzly|kodiak)
         # Pixel 11 / 11 Pro / 11 Pro XL - Focaltech and Synaptics touch variants

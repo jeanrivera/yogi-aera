@@ -33,18 +33,32 @@ AB_OTA_PARTITIONS += \
     product \
     vendor \
     vendor_dlkm \
+    pvmfw \
     modem \
     abl \
-    bl1 \
-    bl2 \
     bl31 \
-    gsa \
+    cap \
+    cpm \
+    dbc \
+    dbl \
+    dram_init_0 \
+    dram_init_1 \
+    dram_init_2 \
+    dram_init_3 \
+    dram_init_4 \
+    dram_init_5 \
+    dram_init_6 \
+    dram_init_7 \
+    dram_init_8 \
+    dram_init_9 \
+    dram_init_10 \
+    dram_init_11 \
+    dram_phy \
+    gc \
+    gdmc \
     gsa_bl1 \
-    gcf \
-    pbl \
-    pvmfw \
-    tzsw \
-    ldfw
+    gsa_fw \
+    tzsw
 
 # Architecture
 TARGET_ARCH := arm64
@@ -100,10 +114,10 @@ BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 
-VENDOR_CMDLINE := "spmi_smartdv.load_sequential=1 regmap-goog-spmi.load_sequential=1 max77779_pmic.load_sequential=1 max77779_pmic_spmi.load_sequential=1 max77779_pmic_pinctrl.load_sequential=1 samsung_dma_heap.gcma_skip_heaps=gcma_camera_internal dyndbg=\"func alloc_contig_dump_pages +p\" cma_sysfs.experimental=Y init_on_alloc=0 init_on_free=1 rcupdate.rcu_expedited=1 rcu_nocbs=all rcutree.enable_rcu_lazy swiotlb=noforce disable_dma32=on rodata=on sysctl.kernel.sched_pelt_multiplier=4 arm64.nomops aoc_core.aoc_panic_on_ssr_failure=1 aoc_core.aoc_enable_gsa_boot=1 ufs.async_probe=1 vs_drm.async_probe=1 gs_governor_dsulat.async_probe=1 arm64.nosme kasan=off at24.write_timeout=100 log_buf_len=1024K android_arch_task_struct_size=784 bootconfig"
+VENDOR_CMDLINE := "workqueue.power_efficient=1 f2fs.num_compress_pages=128 spmi_smartdv.load_sequential=1 regmap-goog-spmi.load_sequential=1 max77779_pmic.load_sequential=1 max77779_pmic_spmi.load_sequential=1 max77779_pmic_pinctrl.load_sequential=1 samsung_dma_heap.gcma_skip_heaps=gcma_camera_internal dyndbg=\"func alloc_contig_dump_pages +p\" cma_sysfs.experimental=Y init_on_alloc=0 init_on_free=1 rcupdate.rcu_expedited=1 rcu_nocbs=all rcutree.enable_rcu_lazy swiotlb=noforce disable_dma32=on rodata=on sysctl.kernel.sched_pelt_multiplier=4 arm64.nomops aoc_core.aoc_panic_on_ssr_failure=1 aoc_core.aoc_enable_gsa_boot=1 ufs.async_probe=1 vs_drm.async_probe=1 gs_governor_dsulat.async_probe=1 arm64.nosme kasan=off at24.write_timeout=100 log_buf_len=1024K android_arch_task_struct_size=784 bootconfig"
 BOARD_BOOTCONFIG := androidboot.usbcontroller=a210000.dwc3
 BOARD_BOOTCONFIG += androidboot.boot_devices=3c2d0000.ufs
-BOARD_BOOTCONFIG += androidboot.load_modules_parallel=true
+BOARD_BOOTCONFIG += androidboot.load_modules_parallel=performance
 
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
@@ -119,7 +133,7 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 # Partitions - Sizes
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 67108864
-BOARD_DTBOIMG_PARTITION_SIZE := 4194304
+BOARD_DTBOIMG_PARTITION_SIZE := 16777216
 
 # Partition - Metadata
 BOARD_USES_METADATA_PARTITION := true

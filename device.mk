@@ -87,8 +87,8 @@ ENABLE_VIRTUAL_AB := true
 
 # Build properties: defaults to yogi fingerprint, overridden per-device at runtime by runatboot.sh
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="yogi-user 17 CD1A.260714.001.A9 15938155 release-keys" \
-    BuildFingerprint=google/yogi/yogi:17/CD1A.260714.001.A9/15938155:user/release-keys \
+    BuildDesc="yogi-user 17 CP4A.261205.008.B2 16937301 release-keys" \
+    BuildFingerprint=google/yogi/yogi:17/CP4A.261205.008.B2/16937301:user/release-keys \
     DeviceProduct=yogi
 
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
