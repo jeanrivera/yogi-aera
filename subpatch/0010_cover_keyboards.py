@@ -4,7 +4,7 @@ from patch import BaseSubPatch
 class SubPatch(BaseSubPatch):
     def __init__(self, manager):
         super().__init__(manager)
-        self.name = "aeraui: run the decrypt and WiFi keyboards the full screen width"
+        self.name = "aeraui: run the decrypt keyboard the full screen width"
         self.target_file = "bootable/recovery/aeraui/scenes/decrypt_scene.cpp"
 
         self.CHANGES = [
@@ -54,82 +54,3 @@ class SubPatch(BaseSubPatch):
 """
             ),
         ]
-
-        self.FILES = [
-            (self.target_file, self.CHANGES),
-            # The WiFi password sheet goes full width so its keyboard can too.
-            ("bootable/recovery/aeraui/scenes/wifi_scene.cpp", [
-                (
-                    r"""
-  lv_obj_set_size(sheet, 1312, 1260);
-  lv_obj_align(sheet, LV_ALIGN_BOTTOM_MID, 0, -64);
-  lv_obj_set_style_pad_all(sheet, 48, 0);
-  auto *title = Label(sheet, network.ssid.c_str(), &lv_font_montserrat_48, kText);
-  lv_obj_set_width(title, 1180);
-""",
-                    r"""
-  lv_obj_set_size(sheet, 1440, 1260);
-  lv_obj_align(sheet, LV_ALIGN_BOTTOM_MID, 0, -64);
-  lv_obj_set_style_pad_all(sheet, 48, 0);
-  auto *title = Label(sheet, network.ssid.c_str(), &lv_font_montserrat_48, kText);
-  lv_obj_set_width(title, 1300);
-"""
-                ),
-                (
-                    r"""
-  lv_obj_set_pos(input, 0, 130);
-  lv_obj_set_size(input, 1216, 126);
-""",
-                    r"""
-  lv_obj_set_pos(input, 0, 130);
-  lv_obj_set_size(input, 1344, 126);
-"""
-                ),
-                (
-                    r"""
-  lv_obj_set_pos(keyboard, 0, 286);
-  lv_obj_set_size(keyboard, 1216, 650);
-""",
-                    r"""
-  // -48 takes it over the sheet's padding, out to the sheet's edges.
-  lv_obj_set_pos(keyboard, -48, 286);
-  lv_obj_set_size(keyboard, 1440, 650);
-"""
-                ),
-                (
-                    r"""
-  lv_obj_set_pos(cancel, 0, 996);
-  lv_obj_set_size(cancel, 580, 116);
-""",
-                    r"""
-  lv_obj_set_pos(cancel, 0, 996);
-  lv_obj_set_size(cancel, 640, 116);
-"""
-                ),
-                (
-                    r"""
-  lv_obj_set_pos(connect, 636, 996);
-  lv_obj_set_size(connect, 580, 116);
-""",
-                    r"""
-  lv_obj_set_pos(connect, 704, 996);
-  lv_obj_set_size(connect, 640, 116);
-"""
-                ),
-            ]),
-        ]
-
-    # BaseSubPatch handles one file; this change spans two.
-    def _each(self, step):
-        for self.target_file, self.CHANGES in self.FILES:
-            step()
-        self.target_file, self.CHANGES = self.FILES[0]
-
-    def check(self):
-        self._each(super().check)
-
-    def mod(self):
-        self._each(super().mod)
-
-    def list_changes(self):
-        self._each(super().list_changes)

@@ -142,7 +142,7 @@ jobs:
         run: bash device/google/pixels/build.sh --family malibu
 
       - name: Save compiler cache
-        if: success() && steps.ccache_restore.outputs.cache-hit != 'true'
+        if: always() && steps.ccache_restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ env.CCACHE_DIR }}

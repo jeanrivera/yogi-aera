@@ -12,13 +12,13 @@ class SubPatch(BaseSubPatch):
                 r"""
     PollAutomaticUpdates();
     PollPcConnection();
-    PollRecentsHold();
+    PollGenericPluginRuntimes();
 """,
                 r"""
     PollAutomaticUpdates();
     PollPcConnection();
     PollCheckpointNotice();
-    PollRecentsHold();
+    PollGenericPluginRuntimes();
 """
             ),
             (

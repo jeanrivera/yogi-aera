@@ -24,6 +24,8 @@ class SubPatch(BaseSubPatch):
             (
                 r"""
 int TWPartitionManager::Format_Data(void) {
+  aera::mobile::StorageLease mobile_lease;
+  if (!mobile_lease) return false;
 	if (TWFunc::Block_Operations_Until_Reboot())
 		return false;
 	TWPartition* dat = Find_Partition_By_Path("/data");
@@ -258,6 +260,8 @@ bool ClearMiscFlags() {
 }  // namespace
 
 int TWPartitionManager::Format_Data(void) {
+  aera::mobile::StorageLease mobile_lease;
+  if (!mobile_lease) return false;
 	if (TWFunc::Block_Operations_Until_Reboot())
 		return false;
 	TWPartition* dat = Find_Partition_By_Path("/data");
